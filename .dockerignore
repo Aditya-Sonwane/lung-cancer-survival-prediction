@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.git/
+.gitignore
+.venv/
+venv/
+*.egg-info/
+mlruns/
+mlflow.db
+data/raw/*.csv
+data/processed/*.csv
+notebooks/
+.DS_Store
+*.log

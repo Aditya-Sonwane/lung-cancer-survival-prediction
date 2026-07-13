@@ -1,0 +1,88 @@
+# =============================================================================
+# config.yaml — training-run configuration for the Lung Cancer Survival model.
+# Edit this file to change split ratios, CV settings, search budget, or which
+# models are enabled — no code changes required.
+# =============================================================================
+
+random_state: 42
+
+split:
+  test_size: 0.20        # held-out final test set, carved off first
+  val_size: 0.20          # validation set, carved off the remaining train data
+                            # (used for early stopping in boosting models)
+
+cv:
+  folds: 5
+  scoring: roc_auc
+
+search:
+  randomized_n_iter: 20    # iterations for RandomizedSearchCV-based models
+
+early_stopping:
+  rounds: 30                # applied uniformly to xgboost / lightgbm / catboost
+
+models:
+  logistic_regression:
+    enabled: true
+    search_type: grid
+    use_scaled_features: true
+    params:
+      C: [0.01, 0.1, 1, 10]
+      penalty: ["l2"]
+      solver: ["lbfgs"]
+
+  random_forest:
+    enabled: true
+    search_type: randomized
+    use_scaled_features: false
+    params:
+      n_estimators: [200, 300, 400, 500]
+      max_depth: [5, 8, 12, 16, null]
+      min_samples_split: [2, 5, 10]
+      min_samples_leaf: [1, 2, 4]
+      max_features: ["sqrt", "log2"]
+
+  xgboost:
+    enabled: true
+    search_type: randomized
+    use_scaled_features: false
+    supports_early_stopping: true
+    params:
+      n_estimators: [300, 500, 800]
+      max_depth: [3, 4, 5, 6, 8]
+      learning_rate: [0.01, 0.05, 0.1, 0.2]
+      subsample: [0.7, 0.8, 1.0]
+      colsample_bytree: [0.7, 0.8, 1.0]
+
+  lightgbm:
+    enabled: true
+    search_type: randomized
+    use_scaled_features: false
+    supports_early_stopping: true
+    params:
+      n_estimators: [300, 500, 800]
+      num_leaves: [15, 31, 63, 127]
+      learning_rate: [0.01, 0.05, 0.1, 0.2]
+      subsample: [0.7, 0.8, 1.0]
+      colsample_bytree: [0.7, 0.8, 1.0]
+
+  catboost:
+    enabled: true
+    search_type: randomized
+    use_scaled_features: false
+    supports_early_stopping: true
+    params:
+      iterations: [300, 500, 800]
+      depth: [4, 6, 8, 10]
+      learning_rate: [0.01, 0.05, 0.1]
+      l2_leaf_reg: [1, 3, 5, 7]
+
+output:
+  models_dir: models
+  results_csv: models/results.csv
+  metadata_json: models/model_metadata.json
+  best_model_path: models/best_model.joblib
+  preprocessor_scaled_path: models/preprocessor_scaled.joblib
+  preprocessor_unscaled_path: models/preprocessor_unscaled.joblib
+  feature_names_path: models/feature_names.json
+  feature_importance_path: models/feature_importance.csv

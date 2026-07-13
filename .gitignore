@@ -1,0 +1,29 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Data (raw/processed can be regenerated via src/data/make_dataset.py)
+data/raw/*.csv
+data/processed/*.csv
+
+# Models & experiment tracking (regenerate via `python -m src.models.train`)
+models/*.joblib
+models/*.json
+mlruns/
+mlflow.db
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.log
+
+# Environment
+.env
