@@ -2,11 +2,6 @@
 
 A production-grade, end-to-end ML system that predicts lung cancer patient survival from clinical and demographic data — built through the full SDLC: requirements, EDA, modeling, explainability, deployment.
 
-[![Python](https://img.shields.io/badge/Python-3.11-blue)]()
-[![FastAPI](https://img.shields.io/badge/API-FastAPI-009688)]()
-[![Streamlit](https://img.shields.io/badge/UI-Streamlit-FF4B4B)]()
-[![Docker](https://img.shields.io/badge/Container-Docker-2496ED)]()
-[![Tests](https://img.shields.io/badge/tests-26%20passing-brightgreen)]()
 
 ## Overview
 
